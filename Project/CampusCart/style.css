@@ -1,0 +1,171 @@
+/* ---------- Basics ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: Arial, sans-serif;
+  background: #eef0f3;
+  color: #1c1c1c;
+  counter-reset: items total;   /* cart counters start at 0 */
+}
+
+/* ---------- Header and menu ---------- */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 24px;
+  background: #14213d;
+  color: white;
+}
+header a { color: white; text-decoration: none; margin-left: 18px; }
+header .logo { margin-left: 0; font-size: 26px; font-weight: bold; }
+.logo span { color: #fca311; }
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 24px;
+  background: #23355e;
+}
+.menu label {
+  color: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.menu label:hover { outline: 1px solid white; }
+
+/* ---------- Banner ---------- */
+.banner {
+  text-align: center;
+  padding: 45px 20px;
+  color: white;
+  background: linear-gradient(120deg, #2a6f97, #14213d);
+}
+.banner h1 { font-size: 36px; }
+.banner p { margin: 8px 0 18px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  background: #fca311;
+  color: #111;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 20px;
+  font-size: 15px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { filter: brightness(1.08); }
+
+/* ---------- Product grid ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 20px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: white;
+  padding: 18px;
+  border-radius: 8px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 8px 18px rgba(0,0,0,0.15); }
+.pic { font-size: 80px; text-align: center; background: #f4f5f7; border-radius: 6px; padding: 18px; }
+.rating { color: #e8890c; }
+.price { font-size: 22px; font-weight: bold; }
+details { font-size: 14px; }
+summary { cursor: pointer; color: #2a6f97; }
+.add { margin-top: auto; }
+.add::after { content: "Add to cart"; }
+
+/* ---------- Cart ---------- */
+.cart {
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 24px;
+  background: white;
+  border-radius: 8px;
+}
+.cart ul { list-style: none; }
+.cart li {
+  display: none;                /* shown only when its box is ticked */
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid #ddd;
+}
+.cart li span { margin-left: auto; }
+.cart li label { color: #b00020; cursor: pointer; }
+.empty { margin: 14px 0; color: #666; }
+.total { text-align: right; font-size: 20px; font-weight: bold; margin: 16px 0; }
+.total::after { content: "\20B9" counter(total); }
+.count::after { content: counter(items); }
+.checkout { display: block; }
+
+footer { text-align: center; padding: 24px; background: #14213d; color: #ccc; }
+footer a { color: white; display: block; margin-bottom: 8px; }
+
+/* ---------- Login page ---------- */
+.login {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 340px;
+  margin: 50px auto;
+  padding: 26px;
+  background: white;
+  border-radius: 8px;
+}
+.login input { padding: 10px; border: 1px solid #aaa; border-radius: 4px; }
+
+/* ---------- CSS-only logic ---------- */
+/* Inputs are invisible but not display:none, so counters and keyboard still work */
+.state { position: fixed; opacity: 0; pointer-events: none; }
+
+/* Category filter */
+#electronics:checked ~ main .card:not(.electronics),
+#fashion:checked ~ main .card:not(.fashion),
+#books:checked ~ main .card:not(.books) { display: none; }
+
+#all:checked ~ .menu label[for="all"],
+#electronics:checked ~ .menu label[for="electronics"],
+#fashion:checked ~ .menu label[for="fashion"],
+#books:checked ~ .menu label[for="books"] { background: white; color: #14213d; }
+
+/* Add each ticked product's price and quantity */
+#p1:checked { counter-increment: items 1 total 1499; }
+#p2:checked { counter-increment: items 1 total 1999; }
+#p3:checked { counter-increment: items 1 total 1299; }
+#p4:checked { counter-increment: items 1 total 899; }
+#p5:checked { counter-increment: items 1 total 450; }
+#p6:checked { counter-increment: items 1 total 250; }
+
+/* Show the matching cart rows */
+#p1:checked ~ .cart .i1,
+#p2:checked ~ .cart .i2,
+#p3:checked ~ .cart .i3,
+#p4:checked ~ .cart .i4,
+#p5:checked ~ .cart .i5,
+#p6:checked ~ .cart .i6 { display: flex; }
+
+/* Change the button text once added */
+#p1:checked ~ main label[for="p1"]::after,
+#p2:checked ~ main label[for="p2"]::after,
+#p3:checked ~ main label[for="p3"]::after,
+#p4:checked ~ main label[for="p4"]::after,
+#p5:checked ~ main label[for="p5"]::after,
+#p6:checked ~ main label[for="p6"]::after { content: "\2713  Added (click to remove)"; }
+
+/* Hide the "empty" message when anything is in the cart */
+.state[type="checkbox"]:checked ~ .cart .empty { display: none; }

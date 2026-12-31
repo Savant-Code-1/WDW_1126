@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusCart - Online Shopping</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Hidden inputs: CSS reads these to filter products and fill the cart.
+       They must stay at the top so that the sections below can react to them. -->
+  <input type="radio" name="cat" id="all" class="state" checked>
+  <input type="radio" name="cat" id="electronics" class="state">
+  <input type="radio" name="cat" id="fashion" class="state">
+  <input type="radio" name="cat" id="books" class="state">
+
+  <input type="checkbox" id="p1" class="state">
+  <input type="checkbox" id="p2" class="state">
+  <input type="checkbox" id="p3" class="state">
+  <input type="checkbox" id="p4" class="state">
+  <input type="checkbox" id="p5" class="state">
+  <input type="checkbox" id="p6" class="state">
+
+  <header>
+    <a href="index.html" class="logo">Campus<span>Cart</span></a>
+    <p class="tagline">Everything a student needs</p>
+    <nav>
+      <a href="login.html">Sign in</a>
+      <a href="#cart" class="cart-link">&#128722; Cart <b class="count"></b></a>
+    </nav>
+  </header>
+
+  <div class="menu">
+    <label for="all">All</label>
+    <label for="electronics">Electronics</label>
+    <label for="fashion">Fashion</label>
+    <label for="books">Books</label>
+  </div>
+
+  <section class="banner">
+    <h1>New Year Sale</h1>
+    <p>Great prices on study and hostel essentials</p>
+    <a href="#products" class="btn">Shop now</a>
+  </section>
+
+  <main id="products" class="grid">
+    <article class="card electronics">
+      <div class="pic">&#127911;</div>
+      <h3>Wireless Headphones</h3>
+      <p class="rating">&#9733;&#9733;&#9733;&#9733;&#9734;</p>
+      <p class="price">&#8377;1499</p>
+      <details><summary>Details</summary><p>Bluetooth, 30 hour battery, built-in mic.</p></details>
+      <label for="p1" class="btn add"></label>
+    </article>
+
+    <article class="card electronics">
+      <div class="pic">&#8986;</div>
+      <h3>Smart Watch</h3>
+      <p class="rating">&#9733;&#9733;&#9733;&#9733;&#9734;</p>
+      <p class="price">&#8377;1999</p>
+      <details><summary>Details</summary><p>Step counter, heart rate, 7 day battery.</p></details>
+      <label for="p2" class="btn add"></label>
+    </article>
+
+    <article class="card fashion">
+      <div class="pic">&#128095;</div>
+      <h3>Running Shoes</h3>
+      <p class="rating">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+      <p class="price">&#8377;1299</p>
+      <details><summary>Details</summary><p>Lightweight mesh, sizes 6 to 11.</p></details>
+      <label for="p3" class="btn add"></label>
+    </article>
+
+    <article class="card fashion">
+      <div class="pic">&#127890;</div>
+      <h3>College Backpack</h3>
+      <p class="rating">&#9733;&#9733;&#9733;&#9733;&#9734;</p>
+      <p class="price">&#8377;899</p>
+      <details><summary>Details</summary><p>30 litres, laptop sleeve, water resistant.</p></details>
+      <label for="p4" class="btn add"></label>
+    </article>
+
+    <article class="card books">
+      <div class="pic">&#128216;</div>
+      <h3>Web Design Handbook</h3>
+      <p class="rating">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+      <p class="price">&#8377;450</p>
+      <details><summary>Details</summary><p>HTML and CSS from basics, with exercises.</p></details>
+      <label for="p5" class="btn add"></label>
+    </article>
+
+    <article class="card books">
+      <div class="pic">&#128211;</div>
+      <h3>Notebook Set (5)</h3>
+      <p class="rating">&#9733;&#9733;&#9733;&#9733;&#9734;</p>
+      <p class="price">&#8377;250</p>
+      <details><summary>Details</summary><p>Five ruled notebooks, 180 pages each.</p></details>
+      <label for="p6" class="btn add"></label>
+    </article>
+  </main>
+
+  <section id="cart" class="cart">
+    <h2>Your Cart</h2>
+    <p class="empty">Your cart is empty. Add something from above.</p>
+    <ul>
+      <li class="i1">Wireless Headphones <span>&#8377;1499</span> <label for="p1">Remove</label></li>
+      <li class="i2">Smart Watch <span>&#8377;1999</span> <label for="p2">Remove</label></li>
+      <li class="i3">Running Shoes <span>&#8377;1299</span> <label for="p3">Remove</label></li>
+      <li class="i4">College Backpack <span>&#8377;899</span> <label for="p4">Remove</label></li>
+      <li class="i5">Web Design Handbook <span>&#8377;450</span> <label for="p5">Remove</label></li>
+      <li class="i6">Notebook Set (5) <span>&#8377;250</span> <label for="p6">Remove</label></li>
+    </ul>
+    <p class="total">Total: </p>
+    <a href="login.html" class="btn checkout">Proceed to checkout</a>
+  </section>
+
+  <footer>
+    <a href="#">Back to top</a>
+    <p>Web Designing Lab Project | CampusCart is a demo store</p>
+  </footer>
+</body>
+</html>
